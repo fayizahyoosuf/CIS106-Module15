@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Employee and Manager Inheritance"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-01 09:33:59 AM"/>
+        <attribute name="created" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTItMDE7MDk6MjQ6MTMgQU07MjkxMw=="/>
+        <attribute name="edited" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTItMDE7MDk6MzM6NTkgQU07MTszMDMx"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="emp1First" type="String" array="False" size=""/>
+            <declare name="emp1Last" type="String" array="False" size=""/>
+            <declare name="emp1Pay" type="Real" array="False" size=""/>
+            <declare name="emp2First" type="String" array="False" size=""/>
+            <declare name="emp2Last" type="String" array="False" size=""/>
+            <declare name="emp2Pay" type="Real" array="False" size=""/>
+            <declare name="mgr1First" type="String" array="False" size=""/>
+            <declare name="mgr1Last" type="String" array="False" size=""/>
+            <declare name="mgr1Pay" type="Real" array="False" size=""/>
+            <declare name="mgr2First" type="String" array="False" size=""/>
+            <declare name="mgr2Last" type="String" array="False" size=""/>
+            <declare name="mgr2Pay" type="Real" array="False" size=""/>
+            <assign variable="emp1First" expression="&quot;Corey&quot;"/>
+            <assign variable="emp1Last" expression="&quot;Schafer&quot;"/>
+            <assign variable="emp1Pay" expression="50000"/>
+            <assign variable="emp2First" expression="&quot;Jane&quot;"/>
+            <assign variable="emp2Last" expression="&quot;Doe&quot;"/>
+            <assign variable="emp2Pay" expression="60000"/>
+            <assign variable="mgr1First" expression="&quot;Sue&quot;"/>
+            <assign variable="mgr1Last" expression="&quot;Smith&quot;"/>
+            <assign variable="mgr1Pay" expression="90000"/>
+            <assign variable="mgr2First" expression="&quot;Mark&quot;"/>
+            <assign variable="mgr2Last" expression="&quot;Taylor&quot;"/>
+            <assign variable="mgr2Pay" expression="105000"/>
+            <output expression="&quot;--- EMPLOYEES ---&quot;" newline="True"/>
+            <output expression="&quot;Employee: &quot; &amp; FullName(emp1First, emp1Last)" newline="True"/>
+            <output expression="&quot;Salary:   $&quot; &amp; ToFixed(emp1Pay, 2)" newline="True"/>
+            <output expression="&quot;Bonus (10%): $&quot; &amp; ToFixed(ComputeBonus(0.10, emp1Pay), 2)" newline="True"/>
+            <output expression="&quot;------------------------&quot;" newline="True"/>
+            <output expression="&quot;Employee: &quot; &amp; FullName(emp2First, emp2Last)" newline="True"/>
+            <output expression="&quot;Salary:   $&quot; &amp; ToFixed(emp2Pay, 2)" newline="True"/>
+            <output expression="&quot;Bonus (10%): $&quot; &amp; ToFixed(ComputeBonus(0.10, emp2Pay), 2)" newline="True"/>
+            <output expression="&quot;&quot;" newline="True"/>
+            <output expression="&quot;--- MANAGERS ---&quot;" newline="True"/>
+            <output expression="&quot;Manager:  &quot; &amp; FullName(mgr1First, mgr1Last)" newline="True"/>
+            <output expression="&quot;Salary:   $&quot; &amp; ToFixed(mgr1Pay, 2)" newline="True"/>
+            <output expression="&quot;Bonus (10%):      $&quot; &amp; ToFixed(ComputeBonus(0.10, mgr1Pay), 2)" newline="True"/>
+            <output expression="&quot;Long Term Bonus:  $&quot; &amp; ToFixed(LongTermBonus(mgr1Pay), 2)" newline="True"/>
+            <output expression="&quot;------------------------&quot;" newline="True"/>
+            <output expression="&quot;Manager:  &quot; &amp; FullName(mgr2First, mgr2Last)" newline="True"/>
+            <output expression="&quot;Salary:   $&quot; &amp; ToFixed(mgr2Pay, 2)" newline="True"/>
+            <output expression="&quot;Bonus (10%):      $&quot; &amp; ToFixed(ComputeBonus(0.10, mgr2Pay), 2)" newline="True"/>
+            <output expression="&quot;Long Term Bonus:  $&quot; &amp; ToFixed(LongTermBonus(mgr2Pay), 2)" newline="True"/>
+        </body>
+    </function>
+    <function name="ComputeBonus" type="Real" variable="bonus">
+        <parameters>
+            <parameter name="rate" type="Real" array="False"/>
+            <parameter name="salary" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="bonus" type="Real" array="False" size=""/>
+            <assign variable="bonus" expression="rate * salary"/>
+        </body>
+    </function>
+    <function name="FullName" type="String" variable="name">
+        <parameters>
+            <parameter name="first" type="String" array="False"/>
+            <parameter name="last" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="name" type="String" array="False" size=""/>
+            <assign variable="name" expression="first &amp; &quot; &quot; &amp; last"/>
+        </body>
+    </function>
+    <function name="LongTermBonus" type="Real" variable="ltBonus">
+        <parameters>
+            <parameter name="salary" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="ltBonus" type="Real" array="False" size=""/>
+            <assign variable="ltBonus" expression="0.40 * salary"/>
+        </body>
+    </function>
+</flowgorithm>

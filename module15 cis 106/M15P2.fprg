@@ -1,0 +1,195 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Car and Sportcar Inheritance"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-01 09:41:22 AM"/>
+        <attribute name="created" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTItMDE7MDk6Mzc6NTYgQU07MjkyNA=="/>
+        <attribute name="edited" value="c2hhbWE7REVTS1RPUC1HSFRTUVVGOzIwMjYtMTItMDE7MDk6NDE6MjIgQU07MTszMDIw"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="carMake" type="String" array="True" size="2"/>
+            <declare name="carModel" type="String" array="True" size="2"/>
+            <declare name="carSticker" type="Real" array="True" size="2"/>
+            <declare name="sportMake" type="String" array="True" size="8"/>
+            <declare name="sportModel" type="String" array="True" size="8"/>
+            <declare name="sportSticker" type="Real" array="True" size="8"/>
+            <declare name="wheels" type="String" array="True" size="8"/>
+            <declare name="engine" type="String" array="True" size="8"/>
+            <declare name="interior" type="String" array="True" size="8"/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="disc" type="Real" array="False" size=""/>
+            <declare name="upd" type="Real" array="False" size=""/>
+            <assign variable="carMake[0]" expression="&quot;Toyota&quot;"/>
+            <assign variable="carModel[0]" expression="&quot;Camry&quot;"/>
+            <assign variable="carSticker[0]" expression="30000"/>
+            <assign variable="carMake[1]" expression="&quot;Honda&quot;"/>
+            <assign variable="carModel[1]" expression="&quot;Civic&quot;"/>
+            <assign variable="carSticker[1]" expression="25000"/>
+            <assign variable="sportMake[0]" expression="&quot;Ford&quot;"/>
+            <assign variable="sportModel[0]" expression="&quot;Mustang (Base)&quot;"/>
+            <assign variable="sportSticker[0]" expression="40000"/>
+            <assign variable="wheels[0]" expression="&quot;N&quot;"/>
+            <assign variable="engine[0]" expression="&quot;N&quot;"/>
+            <assign variable="interior[0]" expression="&quot;N&quot;"/>
+            <assign variable="sportMake[1]" expression="&quot;Ford&quot;"/>
+            <assign variable="sportModel[1]" expression="&quot;Mustang (Wheels)&quot;"/>
+            <assign variable="sportSticker[1]" expression="40000"/>
+            <assign variable="wheels[1]" expression="&quot;Y&quot;"/>
+            <assign variable="engine[1]" expression="&quot;N&quot;"/>
+            <assign variable="interior[1]" expression="&quot;N&quot;"/>
+            <assign variable="sportMake[2]" expression="&quot;Ford&quot;"/>
+            <assign variable="sportModel[2]" expression="&quot;Mustang (Engine)&quot;"/>
+            <assign variable="sportSticker[2]" expression="40000"/>
+            <assign variable="wheels[2]" expression="&quot;N&quot;"/>
+            <assign variable="engine[2]" expression="&quot;Y&quot;"/>
+            <assign variable="interior[2]" expression="&quot;N&quot;"/>
+            <assign variable="sportMake[3]" expression="&quot;Ford&quot;"/>
+            <assign variable="sportModel[3]" expression="&quot;Mustang (Interior)&quot;"/>
+            <assign variable="sportSticker[3]" expression="40000"/>
+            <assign variable="wheels[3]" expression="&quot;N&quot;"/>
+            <assign variable="engine[3]" expression="&quot;N&quot;"/>
+            <assign variable="interior[3]" expression="&quot;Y&quot;"/>
+            <assign variable="sportMake[4]" expression="&quot;Chevrolet&quot;"/>
+            <assign variable="sportModel[4]" expression="&quot;Corvette (Wheels+Engine)&quot;"/>
+            <assign variable="sportSticker[4]" expression="60000"/>
+            <assign variable="wheels[4]" expression="&quot;Y&quot;"/>
+            <assign variable="engine[4]" expression="&quot;Y&quot;"/>
+            <assign variable="interior[4]" expression="&quot;N&quot;"/>
+            <assign variable="sportMake[5]" expression="&quot;Chevrolet&quot;"/>
+            <assign variable="sportModel[5]" expression="&quot;Corvette (Wheels+Interior)&quot;"/>
+            <assign variable="sportSticker[5]" expression="60000"/>
+            <assign variable="wheels[5]" expression="&quot;Y&quot;"/>
+            <assign variable="engine[5]" expression="&quot;N&quot;"/>
+            <assign variable="interior[5]" expression="&quot;Y&quot;"/>
+            <assign variable="sportMake[6]" expression="&quot;Chevrolet&quot;"/>
+            <assign variable="sportModel[6]" expression="&quot;Corvette (Engine+Interior)&quot;"/>
+            <assign variable="sportSticker[6]" expression="60000"/>
+            <assign variable="wheels[6]" expression="&quot;N&quot;"/>
+            <assign variable="engine[6]" expression="&quot;Y&quot;"/>
+            <assign variable="interior[6]" expression="&quot;Y&quot;"/>
+            <assign variable="sportMake[7]" expression="&quot;Chevrolet&quot;"/>
+            <assign variable="sportModel[7]" expression="&quot;Corvette (All Options)&quot;"/>
+            <assign variable="sportSticker[7]" expression="60000"/>
+            <assign variable="wheels[7]" expression="&quot;Y&quot;"/>
+            <assign variable="engine[7]" expression="&quot;Y&quot;"/>
+            <assign variable="interior[7]" expression="&quot;Y&quot;"/>
+            <output expression="&quot;--- STANDARD CARS ---&quot;" newline="True"/>
+            <for variable="i" start="0" end="1" direction="inc" step="1">
+                <assign variable="disc" expression="DiscountPrice(carSticker[i])"/>
+                <output expression="&quot;Car: &quot; &amp; GetMake(carMake[i]) &amp; &quot; &quot; &amp; GetModel(carModel[i])" newline="True"/>
+                <output expression="&quot;Sticker Price: $&quot; &amp; ToFixed(GetStickerPrice(carSticker[i]), 2)" newline="True"/>
+                <output expression="&quot;Discount Price: $&quot; &amp; ToFixed(disc, 2)" newline="True"/>
+                <output expression="&quot;------------------------------&quot;" newline="True"/>
+            </for>
+            <output expression="&quot;--- SPORTCARS (ALL 8 OPTION COMBINATIONS) ---&quot;" newline="True"/>
+            <for variable="i" start="0" end="7" direction="inc" step="1">
+                <assign variable="upd" expression="UpdatedPrice(sportSticker[i], wheels[i], engine[i], interior[i])"/>
+                <output expression="&quot;Sportcar: &quot; &amp; GetMake(sportMake[i]) &amp; &quot; &quot; &amp; GetModel(sportModel[i])" newline="True"/>
+                <output expression="&quot;Sticker Price: $&quot; &amp; ToFixed(GetStickerPrice(sportSticker[i]), 2)" newline="True"/>
+                <output expression="&quot;Options (W/E/I): &quot; &amp; wheels[i] &amp; &quot;/&quot; &amp; engine[i] &amp; &quot;/&quot; &amp; interior[i]" newline="True"/>
+                <output expression="&quot;Updated Price: $&quot; &amp; ToFixed(upd, 2)" newline="True"/>
+                <output expression="&quot;------------------------------&quot;" newline="True"/>
+            </for>
+        </body>
+    </function>
+    <function name="DiscountPrice" type="Real" variable="discount">
+        <parameters>
+            <parameter name="sticker" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="discount" type="Real" array="False" size=""/>
+            <assign variable="discount" expression="sticker * 0.90"/>
+        </body>
+    </function>
+    <function name="GetMake" type="String" variable="result">
+        <parameters>
+            <parameter name="make" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="result" type="String" array="False" size=""/>
+            <assign variable="result" expression="make"/>
+        </body>
+    </function>
+    <function name="GetModel" type="String" variable="result">
+        <parameters>
+            <parameter name="model" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="result" type="String" array="False" size=""/>
+            <assign variable="result" expression="model"/>
+        </body>
+    </function>
+    <function name="GetStickerPrice" type="Real" variable="result">
+        <parameters>
+            <parameter name="sticker" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="result" type="Real" array="False" size=""/>
+            <assign variable="result" expression="sticker"/>
+        </body>
+    </function>
+    <function name="SportEngine" type="Real" variable="cost">
+        <parameters>
+            <parameter name="choice" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="cost" type="Real" array="False" size=""/>
+            <if expression="choice == &quot;Y&quot; || choice == &quot;y&quot;">
+                <then>
+                    <assign variable="cost" expression="3000.00"/>
+                </then>
+                <else>
+                    <assign variable="cost" expression="0.00"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="SportInterior" type="Real" variable="cost">
+        <parameters>
+            <parameter name="choice" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="cost" type="Real" array="False" size=""/>
+            <if expression="choice == &quot;Y&quot; || choice == &quot;y&quot;">
+                <then>
+                    <assign variable="cost" expression="2000.00"/>
+                </then>
+                <else>
+                    <assign variable="cost" expression="0.00"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="SportWheels" type="Real" variable="cost">
+        <parameters>
+            <parameter name="choice" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="cost" type="Real" array="False" size=""/>
+            <if expression="choice == &quot;Y&quot; || choice == &quot;y&quot;">
+                <then>
+                    <assign variable="cost" expression="1000.00"/>
+                </then>
+                <else>
+                    <assign variable="cost" expression="0.00"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="UpdatedPrice" type="Real" variable="total">
+        <parameters>
+            <parameter name="sticker" type="Real" array="False"/>
+            <parameter name="wheels" type="String" array="False"/>
+            <parameter name="engine" type="String" array="False"/>
+            <parameter name="interior" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="total" type="Real" array="False" size=""/>
+            <assign variable="total" expression="DiscountPrice(sticker) + SportWheels(wheels) + SportEngine(engine) + SportInterior(interior)"/>
+        </body>
+    </function>
+</flowgorithm>
